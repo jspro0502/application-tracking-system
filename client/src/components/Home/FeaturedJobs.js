@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import logoURL from '../../assets/img/logo.jpeg'
 
 export const FeaturedJobs = () => {
 
@@ -30,7 +31,7 @@ function Card({ job }) {
             <div className='flex items-center gap-3'>
                 <div>
                     {/* company image */}
-                    <img src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/240px-LinkedIn_logo_initials.png' alt={job.companyName} className='w-12' />
+                    <img src={logoURL} alt={job.companyName} className='w-12 rounded-full' />
                 </div>
                 <div>
                     <div className='flex items-center'>
