@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom';
 // import '../../public/featuredJobs.json'
+import { toast } from 'react-toastify'
+
 export const AllJobs = () => {
 
     const tableHeaderCss = "px-6 bg-blueGray-50 text-blueGray-500 align-middle border border-solid border-blueGray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left"
@@ -8,37 +11,18 @@ export const AllJobs = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect( ()=>{
+        try {
+            fetch("http://localhost:8080/jobs/all-jobs")
+                .then(res => res.json())
+                .then(data => {
+                    const newData = data.slice(0, 6);
+                    setJobs(newData);
+                });
+        } catch (error) {
+            console.error("Error fetching jobs:", error);
+        }
 
-        setJobs(
-            [
-                {
-                    "id": 1,
-                    "jobTitle": "Software Engineer",
-                    "salary": "50",
-                    "location": "Brussels",
-                    "date": "2023-11-03"
-                },
-                {
-                    "id": 2,
-                    "jobTitle": "Software Developer",
-                    "salary": "10",
-                    "location": "Brussels",
-                    "date": "2023-11-03"
-                  }
-            ]
-        )
-        console.log(jobs);
-    }, [] )
-    // useEffect(() => {
-    //     setIsLoading(true);
-    //     fetch("jobs.json").then(res => res.json()).then(
-    //         data => setJobs(data)
-    //     )
-    //     setIsLoading(false);
-    //     console.log(jobs);
-    // }
-    //     , []);
-
+    }, [jobs] )
     return (
         <div className='max-w-screen-2xl container mx-auto xl:px-24 px-4'>
 
@@ -65,7 +49,6 @@ export const AllJobs = () => {
                                                 <th className={tableHeaderCss}>Job Title</th>
                                                 <th className={`${tableHeaderCss} hidden md:table-cell`}>Salary</th>
                                                 <th className={`${tableHeaderCss} hidden md:table-cell`}>Location</th>
-                                                <th className={`${tableHeaderCss} hidden md:table-cell`}>Date Posted</th>
                                                 <th className={tableHeaderCss}></th>
                                             </tr>
                                         </thead>
@@ -85,16 +68,24 @@ export const AllJobs = () => {
         </div>
     )
 }
-
 function HandlerDeleteJob(id){
-    console.log("delete job");
+    try {
+        fetch(`http://localhost:8080/jobs/delete-job/${id}`, {
+            method: 'DELETE'
+        })
+        .then(res => res.json())
+        .then(data => {
+            // Handle the response data here
+            toast.success("Deleted successfully")
+        });
+    } catch (error) {
+        console.error("Error deleting job:", error);
+        toast.error("Unable to delete")
+    }
 }
-function HandlerUpdateJob(id){
-    console.log("delete job");
-}
+
 
 function RenderTableRows({job}){
-    console.log("called");
     const tableDataCss = "border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4"
     return (
 
@@ -108,16 +99,14 @@ function RenderTableRows({job}){
             <td className={`${tableDataCss} hidden md:table-cell`}>
                 {job.salary}
             </td>
-            <td className={`${tableDataCss} hidden md:table-cell`}>
-                {job.date}
-            </td>
             <td className={`flex justify-between ${tableDataCss}`}>
                 <button>
-                    <box-icon name='edit' onClick={() => HandlerUpdateJob()}/>
+
+                    <box-icon name='edit'/>
                 </button>
                 <button>
-
-                    <box-icon name='trash' onClick={() => HandlerDeleteJob()} />
+                    
+                    <box-icon name='trash' onClick={() => HandlerDeleteJob(job._id)} />
                 </button>
             </td>
         </tr>

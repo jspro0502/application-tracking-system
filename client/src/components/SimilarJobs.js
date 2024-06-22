@@ -8,7 +8,6 @@ export const SimilarJobs = () => {
     const [jobs, setJobs] = useState([]);
 
     useEffect(() => {
-        console.log("hello");
         fetch("http://localhost:8080/jobs/all-jobs").then(res => res.json()).then(
             data => {
                 const newData = data.slice(0, 6);

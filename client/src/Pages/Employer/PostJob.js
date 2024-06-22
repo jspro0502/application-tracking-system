@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { useForm, SubmitHandler } from "react-hook-form"
+import { toast } from 'react-toastify'
 
 
 export const PostJob = () => {
@@ -35,7 +36,14 @@ export const PostJob = () => {
         .then((res) => res.json())
         .then((result) => {
             console.log(result);
+            toast.success("Job Posted Successfully")
+            window.location.href = '/all-jobs';
         })
+        .catch((error) => {
+            console.log(error);
+            toast.error("Failed to post job");
+        });
+
     }
 
     // DYNAMIC CANDIDATE FORM QUESTION
@@ -124,7 +132,7 @@ export const PostJob = () => {
 
                     {/* Submit button */}
                     <div className='flex justify-center my-8'>
-                        <button className='block bg-primary text-white text-md py-4 px-16 rounded-md'>Create Job Post</button>
+                        <button className='block bg-secondary text-white text-md py-4 px-16 rounded-md'>Create Job Post</button>
                     </div>
                 </form>
 
